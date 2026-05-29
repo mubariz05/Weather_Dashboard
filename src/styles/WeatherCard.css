@@ -1,0 +1,145 @@
+.weather-card {
+    width: 320px;
+    height: 100%;
+    background: linear-gradient(160deg, #c8dff5 0%, #a8c8e8 100%);
+    border-radius: 24px;
+    padding: 20px 22px;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    color: #1a2a3a;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.wc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.wc-day,
+.wc-time {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.wc-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.wc-temp {
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.wc-icon img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.wc-details {
+    display: flex;
+    gap: 12px;
+}
+
+.wc-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.wc-col--right {
+    flex: 0 0 auto;
+}
+
+.wc-row {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 13px;
+}
+
+.wc-label {
+    color: #3a5068;
+    white-space: nowrap;
+}
+
+.wc-value {
+    color: #1a2a3a;
+    font-weight: 500;
+}
+
+.wc-bold {
+    font-weight: 700;
+}
+
+@media (max-width: 1200px) {
+    .weather-card {
+        width: 280px;
+    }
+
+    .wc-temp {
+        font-size: 48px;
+    }
+
+    .wc-icon img {
+        width: 62px;
+        height: 62px;
+    }
+}
+
+@media (max-width: 992px) {
+    .weather-card {
+        width: 250px;
+        padding: 16px 18px;
+    }
+
+    .wc-temp {
+        font-size: 42px;
+    }
+
+    .wc-icon img {
+        width: 54px;
+        height: 54px;
+    }
+
+    .wc-row {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .weather-card {
+        width: 220px;
+        padding: 14px 16px;
+        border-radius: 18px;
+    }
+
+    .wc-temp {
+        font-size: 36px;
+    }
+
+    .wc-day,
+    .wc-time {
+        font-size: 13px;
+    }
+
+    .wc-icon img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .wc-row {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,74 @@
+.chance {
+    width: calc(100% - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 30px 24px 20px;
+    flex-wrap: wrap;
+}
+
+.other span {
+    position: relative;
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    transition: 0.3s;
+}
+
+.weather {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 325px;
+    margin-left: auto;
+}
+
+.weather .rainText {
+    color: #d1d5db;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.weather .rainText:hover {
+    color: white;
+}
+
+.weather .rainText:last-child {
+    color: #8ab4ff;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .chance {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .other span {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .chance {
+        width: calc(100% - 24px);
+        margin: 24px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .weather {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .other span {
+        font-size: 17px;
+    }
+
+    .weather .rainText {
+        font-size: 14px;
+    }
+}

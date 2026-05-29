@@ -1,0 +1,126 @@
+.topBar {
+    width: calc(100% - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 24px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.days {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.days span {
+    position: relative;
+    font-size: 15px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.days span:hover {
+    color: white;
+}
+
+.days .active {
+    color: white;
+    font-weight: 500;
+}
+
+.days .active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 100%;
+    height: 2px;
+    background: white;
+    border-radius: 10px;
+}
+
+.weatherType {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.weatherType button {
+    border: none;
+    outline: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: transparent;
+    color: #6b7280;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.weatherType .selected {
+    background: #dbeafe;
+    color: #111827;
+    font-weight: 600;
+}
+
+.rainText {
+    color: white;
+    font-size: 26px;
+    font-weight: 300;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+
+    .topBar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .days,
+    .weatherType {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .rainText {
+        font-size: 22px;
+    }
+}
+
+
+@media (max-width: 576px) {
+
+    .topBar {
+        width: calc(100% - 24px);
+        margin: 0 12px;
+    }
+
+    .days {
+        gap: 10px;
+    }
+
+    .weatherType {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .weatherType button {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    .rainText {
+        font-size: 18px;
+        width: 100%;
+    }
+}
