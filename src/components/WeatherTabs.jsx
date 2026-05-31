@@ -1,6 +1,7 @@
 import "../styles/WeatherTabs.css";
 
 export default function WeatherTabs() {
+  
   return (
     <div className="topBar">
       <div className="days">

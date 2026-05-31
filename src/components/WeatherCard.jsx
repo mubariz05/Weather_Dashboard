@@ -1,17 +1,40 @@
+import {
+  formatTemp,
+  formatWindSpeed,
+  getWindDirection,
+  formatPressure,
+  formatSunTime,
+  getWeatherIconUrl,
+} from "../utils/weatherUtils";
 import "../styles/WeatherCard.css";
 
-export default function WeatherCard() {
+export default function WeatherCard({ weather }) {
+  const { currentWeather } = weather;
+
+  if (!currentWeather) {
+    return null;
+  }
+
+  const { main, wind, sys, timezone, weather: w } = currentWeather;
+
   return (
     <div className="weather-card">
       <div className="wc-header">
-        <span className="wc-day">Friday</span>
-        <span className="wc-time">11:45 AM</span>
+        <span className="wc-day">
+          {new Date().toLocaleDateString("en-US", { weekday: "long" })}
+        </span>
+        <span className="wc-time">
+          {new Date().toLocaleTimeString("en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })}
+        </span>
       </div>
 
       <div className="wc-main">
-        <span className="wc-temp">16°</span>
+        <span className="wc-temp">{formatTemp(main.temp)}</span>
         <div className="wc-icon">
-          <img src="/icons/sunny-windy.svg" alt="" />
+          <img src={getWeatherIconUrl(w[0].icon)} alt={w[0].description} />
         </div>
       </div>
 
@@ -19,34 +42,34 @@ export default function WeatherCard() {
         <div className="wc-col">
           <div className="wc-row">
             <span className="wc-label">Real Feel</span>
-            <span className="wc-value">18°</span>
+            <span className="wc-value">{formatTemp(main.feels_like)}</span>
           </div>
 
           <div className="wc-row">
-            <span className="wc-label">Wind N-E.</span>
-            <span className="wc-value">6-7km/h</span>
+            <span className="wc-label">Wind {getWindDirection(wind.deg)}</span>
+            <span className="wc-value">{formatWindSpeed(wind.speed)}</span>
           </div>
 
           <div className="wc-row">
             <span className="wc-label">Pressure</span>
-            <span className="wc-value">100MB</span>
+            <span className="wc-value">{formatPressure(main.pressure)}</span>
           </div>
 
           <div className="wc-row">
             <span className="wc-label">Humidity</span>
-            <span className="wc-value">51%</span>
+            <span className="wc-value">{main.humidity}%</span>
           </div>
         </div>
 
         <div className="wc-col wc-col--right">
           <div className="wc-row">
             <span className="wc-label">Sunrise</span>
-            <span className="wc-value wc-bold">5:30AM</span>
+            <span className="wc-value wc-bold">{formatSunTime(sys.sunrise, timezone)}</span>
           </div>
 
           <div className="wc-row">
             <span className="wc-label">Sunset</span>
-            <span className="wc-value wc-bold">6:45</span>
+            <span className="wc-value wc-bold">{formatSunTime(sys.sunset, timezone)}</span>
           </div>
         </div>
       </div>

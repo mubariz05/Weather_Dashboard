@@ -1,6 +1,28 @@
+import { useEffect, useState } from "react";
 import "../styles/OtherCities.css";
+import {
+  calcDewPoint,
+  capitalise,
+  formatVisibility,
+  formatWindSpeed,
+  getWeatherIconUrl,
+} from "../utils/weatherUtils";
+import { getCurrentWeather } from "../services/weatherApi";
 
-const OtherCities = () => {
+const OtherCities = ({ weather }) => {
+  const { currentWeather } = weather;
+  const CITIES = ["saatli", "Yasamal", "Binagadi", "Sumqayit"];
+  const [citiesData, setCitiesData] = useState([]);
+
+  useEffect(() => {
+    Promise.all(CITIES.map((c) => getCurrentWeather(c)))
+      .then(setCitiesData)
+      .catch(console.error);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (!currentWeather) return null;
+
   return (
     <div className="weatherContainer">
       <div className="weatherInfo">
@@ -8,7 +30,9 @@ const OtherCities = () => {
           <span className="card-head">Wind Status</span>
           <img src="/icons/wind-status.svg" alt="wind" className="card-img" />
           <div className="card-footer row">
-            <span className="value">7.50 km/h</span>
+            <span className="value">
+              {formatWindSpeed(currentWeather.wind.speed)}
+            </span>
             <span className="desc">6.20 AM</span>
           </div>
         </div>
@@ -30,8 +54,15 @@ const OtherCities = () => {
             className="card-img"
           />
           <div className="card-footer">
-            <span className="value">84%</span>
-            <span className="desc">The dew point is 27° right now</span>
+            <span className="value">{currentWeather.main.humidity}%</span>
+            <span className="desc">
+              The dew point is{" "}
+              {calcDewPoint(
+                currentWeather.main.temp,
+                currentWeather.main.humidity,
+              )}
+              ° right now
+            </span>
           </div>
         </div>
 
@@ -40,10 +71,12 @@ const OtherCities = () => {
           <img
             src="/icons/visibility.png"
             alt="visibility"
-            className="card-img"
+            className="card-img"  
           />
           <div className="card-footer">
-            <span className="value">04 km</span>
+            <span className="value">
+              {formatVisibility(currentWeather.visibility)}
+            </span>
             <span className="desc">Haze is affecting visibility</span>
           </div>
         </div>
@@ -59,40 +92,20 @@ const OtherCities = () => {
           </div>
         </div>
         <div className="citiesWeather">
-          <div className="cities-card active">
-            <div>
-              <span className="country">China</span>
-              <h3>Beijing</h3>
-              <p>Cloudy</p>
-            </div>
-            <img src="/icons/rain.png" alt="weather" />
-          </div>
-
-          <div className="cities-card">
-            <div>
-              <span className="country">US</span>
-              <h3>California</h3>
-              <p>Windly</p>
-            </div>
-            <img src="/icons/cloudy-weather.png" alt="weather" />
-          </div>
-
-          <div className="cities-card">
-            <div>
-              <span className="country">Dubai</span>
-              <h3>Arab Emirates</h3>
-              <p>Mostly Sunny</p>
-            </div>
-            <img src="/icons/sunny.png" alt="weather" />
-          </div>
-
-          <div className="cities-card">
-            <div>
-              <span className="country">Canada</span>
-              <h3>Charlottetown</h3>
-              <p>Snow Shower</p>
-            </div>
-            <img src="/icons/snow.png" alt="weather" />
+          <div className="citiesWeather">
+            {citiesData.map((city, i) => (
+              <div className="cities-card" key={i}>
+                <div>
+                  <span className="country">{city.sys.country}</span>
+                  <h3>{city.name}</h3>
+                  <p>{capitalise(city.weather[0].description)}</p>
+                </div>
+                <img
+                  src={getWeatherIconUrl(city.weather[0].icon)}
+                  alt={city.weather[0].description}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

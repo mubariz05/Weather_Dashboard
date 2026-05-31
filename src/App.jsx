@@ -1,18 +1,14 @@
-import Navbar from "./components/Navbar";
-import WeatherTabs from "./components/WeatherTabs";
-import MapBanner from "./components/MapBanner";
-import ChanceOfRain from "./components/ChanceOfRain";
-import OtherCities from "./components/OtherCities";
+import { useWeather } from "./hooks/useWeather";
+import Home from "./pages/Home";
 
 const App = () => {
+  const weather = useWeather();
+
+  console.log(weather);
   return (
-    <div>
-      <Navbar />
-      <WeatherTabs />
-      <MapBanner />
-      <ChanceOfRain />
-      <OtherCities />
-    </div>
+    <>
+      <Home weather={weather} />
+    </>
   );
 };
 

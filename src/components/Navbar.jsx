@@ -1,6 +1,13 @@
+import { useState } from "react";
 import "../styles/Navbar.css";
 
-export default function Navbar() {
+export default function Navbar({ weather }) {
+  const { city, currentWeather } = weather;
+  const [input, setInput] = useState("");
+  const handleSearch = () => {
+    if (input.trim()) weather.setCity(input.trim());
+    setInput("");
+  };
   return (
     <div className="navbar">
       <div className="leftPanel">
@@ -12,13 +19,25 @@ export default function Navbar() {
         </span>
         <div className="location">
           <img src="/icons/location.svg" alt="location" />
-          <span>Baku, Azerbaijan</span>
+          <span>
+            {city}, {currentWeather?.sys?.country}
+          </span>
         </div>
       </div>
 
       <div className="searchBox">
-        <img src="/icons/search.svg" alt="search" />
-        <input type="text" placeholder="Search" />
+        <img
+          src="/icons/search.svg"
+          alt="search"
+          onClick={() => handleSearch()}
+        />
+        <input
+          type="text"
+          placeholder="Search"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+        />
       </div>
 
       <div className="rightPanel">
